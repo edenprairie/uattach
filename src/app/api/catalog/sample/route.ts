@@ -27,7 +27,7 @@ export async function GET() {
             headers: { 'Cache-Control': 'no-store' },
         });
     }
-    const object = await bucket.get('standard-low-pro-bucket.pdf');
+    const object = await bucket.get('skidsteer-rev04d.pdf');
     if (!object) {
         return new Response('Catalog file is not configured', {
             status: 404,
@@ -38,7 +38,7 @@ export async function GET() {
     const headers = new Headers();
     object.writeHttpMetadata(headers);
     headers.set('Content-Type', 'application/pdf');
-    headers.set('Content-Disposition', 'inline; filename="standard-low-pro-bucket.pdf"');
+    headers.set('Content-Disposition', 'inline; filename="skidsteer-rev04d.pdf"');
     headers.set('Content-Length', String(object.size));
     headers.set('ETag', object.httpEtag);
     headers.set('Cache-Control', 'private, no-store');

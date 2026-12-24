@@ -2,17 +2,19 @@
 
 Uattach is a B2B product and order-request site for equipment attachments.
 The public homepage introduces the business and shows a lightweight preview of the Standard Low Pro Bucket sample sheet.
-Approved member accounts can open the PDF catalog, choose a bucket size and quantity, and prepare an order request.
+Approved member accounts can open the PDF catalog, choose a model and quantity, and prepare an order request.
 The order page shows estimated product weights and the current container plan without prices or payment fields.
 Customer accounts have a separate sign-in route and a placeholder workspace while their requirements are being defined.
 
-## Current product sample
+## Skidsteer Attachments
 
-The supplied file `requirement/Standard-Low-Pro-Bucket-3.pdf` is the initial member catalog.
-It currently has one page and lists five widths: 62, 68, 74, 80, and 84 inches.
-Variant weights use the PDF's "weight with bolt on cutting edge" row, converted from pounds to kilograms.
-The homepage preview is generated as `public/catalog/standard-low-pro-bucket-preview.webp`.
-The full PDF is intended to live in the private R2 bucket and is served through an authenticated route.
+The private member catalog uses all 17 pages of `requirement/Uattach-Catalog-17-pages-Rev-04d.pdf`.
+The public preview still shows the Standard Low Pro Bucket.
+Page one uses the original five product IDs.
+Other models use the PDF page fragment in D1 to match the reader, with pounds converted to kilograms.
+Confirm 74EXT and Angle Broom weights before enabling those models.
+Custom cutting edges require dimensions from the buyer.
+Three additional categories are awaiting PDFs.
 
 ## Current architecture
 
@@ -28,20 +30,20 @@ The application database and private catalog storage are both hosted by Cloudfla
 ## Local development
 
 Install dependencies with `npm install`.
-Apply `migrations/0001_initial.sql` to the local D1 database with `npx wrangler d1 migrations apply uattach-app --local`.
+Apply all migrations to the local D1 database with `npx wrangler d1 migrations apply uattach-app --local`.
 Set `ADMIN_SETUP_TOKEN` in `.dev.vars` and run the application with `npm run dev`.
 Create the first administrator at `/setup/admin`; the setup endpoint closes after the first administrator is created.
 The migration seeds the sample bucket variants with stable product IDs used by the order flow.
 
 The catalog viewer reads the PDF from R2 and will show a storage-not-configured or file-not-found state until the binding and object are available.
-For a local Wrangler R2 object, run `npx wrangler r2 object put uattach-private-catalog/standard-low-pro-bucket.pdf --file="requirement/Standard-Low-Pro-Bucket-3.pdf" --local`.
+For a local Wrangler R2 object, run `npx wrangler r2 object put uattach-private-catalog/skidsteer-rev04d.pdf --file="requirement/Uattach-Catalog-17-pages-Rev-04d.pdf" --local`.
 
 ## Cloudflare setup
 
 The Worker custom domain in `wrangler.jsonc` is `www.uattach.com`.
 The `APP_DB` binding expects a D1 database named `uattach-app`.
 The `CATALOG` binding expects an R2 bucket named `uattach-private-catalog`.
-Create both resources in the intended Cloudflare account, update the D1 database ID in `wrangler.jsonc`, apply the migration, and upload the PDF with `npx wrangler r2 object put uattach-private-catalog/standard-low-pro-bucket.pdf --file="requirement/Standard-Low-Pro-Bucket-3.pdf"`.
+Create both resources in the intended Cloudflare account, update the D1 database ID in `wrangler.jsonc`, apply all migrations, and upload the PDF with `npx wrangler r2 object put uattach-private-catalog/skidsteer-rev04d.pdf --file="requirement/Uattach-Catalog-17-pages-Rev-04d.pdf" --remote`.
 Set `ADMIN_SETUP_TOKEN` as a Worker secret before deployment.
 Configure the domain and the Worker custom-domain route in the intended Cloudflare account before deploying.
 The root domain redirect to `www` still needs to be configured in Cloudflare.

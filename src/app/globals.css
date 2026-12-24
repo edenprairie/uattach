@@ -179,7 +179,8 @@ a { color: inherit; text-decoration: none; }
 .book-layout { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 24px; align-items: start; }
 .book-stage { overflow: hidden; background: #292722; box-shadow: 0 18px 50px rgba(32,30,26,.2); }
 .book-toolbar { min-height: 55px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; color: #f5f1e8; border-bottom: 1px solid rgba(255,255,255,.12); }
-.book-toolbar-title { font-size: 9px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; }
+.book-toolbar-title { min-width: 0; max-width: 58%; color: inherit; background: transparent; font-size: 11px; font-weight: 700; }
+.book-toolbar-title option { color: black; background: white; }
 .book-tools { display: flex; align-items: center; gap: 8px; }
 .book-tools button, .book-nav button { min-width: 31px; height: 31px; display: inline-grid; place-items: center; border: 1px solid rgba(255,255,255,.2); color: white; background: transparent; cursor: pointer; }
 .book-tools button:disabled, .book-nav button:disabled { opacity: .35; cursor: not-allowed; }
@@ -226,7 +227,7 @@ a { color: inherit; text-decoration: none; }
 .order-sheet-head h2 { margin: 0; font-size: 15px; }
 .order-sheet-head span { color: #8b8175; font-size: 9px; text-transform: uppercase; letter-spacing: .8px; }
 .order-line { display: grid; grid-template-columns: 70px 1fr auto; gap: 15px; align-items: center; padding: 17px 0; border-bottom: 1px solid #eee9e0; }
-.order-line-image { position: relative; width: 70px; height: 76px; background: #eee9e0; }
+.order-line-image { display: grid; place-items: center; font-size: 12px; position: relative; width: 70px; height: 76px; background: #eee9e0; }
 .order-line-image img { object-fit: cover; }
 .order-line h3 { margin: 0 0 5px; font-size: 12px; }
 .order-line p { margin: 0; color: #8b8175; font-size: 9px; line-height: 1.6; }

@@ -8,7 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import { US_STATES } from '@/lib/constants';
 import type { ShippingAddress } from '@/lib/types';
-import { SAMPLE_CATALOG_PREVIEW_URL } from '@/lib/catalog';
+
 
 const emptyAddress: ShippingAddress = {
     firstName: '', lastName: '', company: '', email: '', phone: '', line1: '', line2: '', city: '', state: '', zip: '',
@@ -79,10 +79,10 @@ export default function OrderPage() {
                     <div className="order-sheet-head"><h2>Selected products</h2><span>{totalQuantity} total units</span></div>
                     {items.map(({ product, quantity }) => (
                         <article className="order-line" key={product.id}>
-                            <div className="order-line-image"><Image src={SAMPLE_CATALOG_PREVIEW_URL} alt="Standard Low Pro Bucket product catalog" fill sizes="70px" /></div>
+                            <div className="order-line-image">{product.imageUrl ? <Image src={product.imageUrl} alt="" fill sizes="70px" /> : <span>Pg. {product.pdfUrl.split("#page=")[1]}</span>}</div>
                             <div>
                                 <h3>{product.name}</h3>
-                                <p>{product.weightKg.toLocaleString()} kg each · weight with bolt-on cutting edge</p>
+                                <p>{product.weightKg.toLocaleString()} kg each</p>
                                 <div className="quantity-control" aria-label={`Quantity for ${product.name}`}>
                                     <button type="button" aria-label="Decrease quantity" onClick={() => updateQuantity(product.id, quantity - 1)}>−</button>
                                     <input aria-label="Quantity" type="number" min="1" max="999" value={quantity} onChange={(event) => updateQuantity(product.id, Number(event.target.value) || 0)} />
@@ -126,7 +126,7 @@ export default function OrderPage() {
                     <div className="weight-total"><span>Total estimated product weight</span><strong>{totalWeightKg.toLocaleString()} kg</strong></div>
                     {validation.valid ? <p className="order-helper">This plan follows the current container limits. Uattach will confirm the final shipping plan after reviewing your request.</p> : <p className="order-validation">{validation.message}</p>}
                     <p className="order-helper">Current planner limits: up to 22,000 kg per container, with at least 18,000 kg in the final container.</p>
-                    <p className="order-helper">Weights are based on the sample PDF’s listed weights with bolt-on cutting edges. Final shipment weight can vary with options and packing.</p>
+                    <p className="order-helper">Weights are based on the catalog specifications. Final shipment weight can vary with options and packing.</p>
                 </aside>
             </div>
         </main>

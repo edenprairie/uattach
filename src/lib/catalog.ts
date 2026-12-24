@@ -20,3 +20,23 @@ export const SAMPLE_PRODUCTS: Product[] = bucketSizes.map((size, index) => ({
         'Weight shown with bolt-on cutting edge',
     ],
 }));
+
+export const skidsteerPages = [
+    'Standard Low Pro Bucket',
+    'Extended Low Pro Bucket',
+    'Severe (Heavy) Duty Bucket',
+    'Manure Slurry Bucket',
+    'Snow Buckets',
+    'Skeleton Rock Bucket',
+    'CT Skeleton Rock',
+    'Pallet Forks',
+    'Pallet Forks Class III',
+    'Hydraulic Pallet Fork',
+    'Grapple - Rock Bucket',
+    'Grapple - Industrial Bucket',
+    'Grapple - Bale Spear',
+    'Bale Spears',
+    'Bucket Pickup Sweeper',
+    'Angle Broom',
+    'Bolt-On Reversible Blade Cutting Edges',
+];

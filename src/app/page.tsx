@@ -13,11 +13,11 @@ export default function Home() {
                         <h1>Work-ready attachments.<br /><em>Built for the long haul.</em></h1>
                         <p className="hero-intro">
                             Uattach connects American equipment dealers with dependable attachments sourced from China.
-                            Browse the sample catalog, build a quantity request, and let us plan the load with you.
+                            Browse 17 pages of skidsteer attachments, build a quantity request, and let us plan the load with you.
                         </p>
                         <div className="hero-actions">
                             <Link href="/login" className="button button-red">Member sign in <span>↗</span></Link>
-                            <a href="#equipment" className="button button-outline">View sample product <span>↓</span></a>
+                            <a href="#equipment" className="button button-outline">Preview product <span>↓</span></a>
                         </div>
                         <div className="hero-note"><span className="note-rule" />Trade access for approved partners</div>
                     </div>
@@ -38,7 +38,7 @@ export default function Home() {
                             <div className="hero-art-label"><span>PRODUCT FILE 001</span><span>SKID STEER / BUCKETS</span></div>
                         </div>
                         <div className="hero-sticker"><span>U</span><small>UATTACH<br />WHOLESALE</small></div>
-                        <div className="hero-art-index">01 <i /> 05</div>
+                        <div className="hero-art-index">01 <i /> 17</div>
                     </div>
                 </div>
                 <div className="hero-bottomline"><span>Attachments for the people who put them to work</span><span>United States · Direct supply</span></div>
@@ -56,7 +56,7 @@ export default function Home() {
             <section className="catalog-feature" id="equipment">
                 <div className="section-heading">
                     <div>
-                        <p className="eyebrow"><span /> THE SAMPLE CATALOG</p>
+                        <p className="eyebrow"><span /> THE SKIDSTEER ATTACHMENTS</p>
                         <h2>Product details,<br /><em>in full view.</em></h2>
                     </div>
                     <p className="section-side-note">Preview the product sheet, then sign in to browse the catalog page by page, choose quantities, and plan your load.</p>
@@ -65,18 +65,18 @@ export default function Home() {
                     <div className="sample-cover">
                         <div className="sample-cover-heading"><span>PRODUCT SHEET / 01</span><span>SKID STEER ATTACHMENTS</span></div>
                         <Image src={SAMPLE_CATALOG_PREVIEW_URL} alt="Sample specification sheet for a Standard Low Pro Bucket" fill sizes="(max-width: 800px) 90vw, 50vw" unoptimized />
-                        <span className="cover-tag">SAMPLE CATALOG <i /> PAGE 01</span>
+                        <span className="cover-tag">SKIDSTEER ATTACHMENTS <i /> PAGE 01</span>
                     </div>
                     <div className="sample-details">
                         <div className="sample-title-row"><span className="product-number">01</span><div><p className="eyebrow">SKID STEER ATTACHMENT</p><h3>Standard Low Pro Bucket</h3></div></div>
-                        <p className="sample-description">The sample sheet brings the key specifications and available widths together, so your team can review the product before building a quantity request.</p>
+                        <p className="sample-description">This product sheet brings the key specifications and available widths together, so your team can review the product before building a quantity request.</p>
                         <div className="sample-specs">
                             <div><span>Bucket depth</span><strong>30.7 in</strong></div>
                             <div><span>Bucket height</span><strong>21.5 in</strong></div>
                             <div><span>Capacity</span><strong>15.5–21.7 cu ft</strong></div>
                         </div>
                         <div className="size-row"><span>AVAILABLE WIDTHS</span><div>{SAMPLE_PRODUCTS.map((product) => <b key={product.id}>{product.name.split(' - ')[1]?.replace(' STD', '')}</b>)}</div></div>
-                        <div className="sample-card-actions"><Link href="/login" className="button button-red">Browse the member catalog <span>↗</span></Link><p className="catalog-disclaimer">Sample catalog · 1 page</p></div>
+                        <div className="sample-card-actions"><Link href="/login" className="button button-red">Browse the member catalog <span>↗</span></Link><p className="catalog-disclaimer">Skidsteer Attachments · 17 pages</p></div>
                     </div>
                 </div>
             </section>

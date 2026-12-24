@@ -84,7 +84,7 @@ function parseProduct(row: ProductRow) {
     } catch {
         features = [];
     }
-    return { ...row, features };
+    return { ...row, imageUrl: row.imageUrl ?? undefined, features };
 }
 
 function normalizeUsername(username: string) {
