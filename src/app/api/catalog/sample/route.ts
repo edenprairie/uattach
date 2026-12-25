@@ -1,3 +1,4 @@
+import { catalogs } from '@/lib/catalog';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { getSessionUser } from '@/lib/auth';
 
@@ -10,7 +11,7 @@ interface PrivateCatalogBucket {
     } | null>;
 }
 
-export async function GET() {
+export async function GET(request: Request) {
     const user = await getSessionUser();
     if (!user || user.role === 'buyer') {
         return new Response('Authentication required', {
@@ -27,7 +28,10 @@ export async function GET() {
             headers: { 'Cache-Control': 'no-store' },
         });
     }
-    const object = await bucket.get('skidsteer-rev04d.pdf');
+    const url = new URL(request.url);
+    const catalog = catalogs.find(entry => entry.pdfUrl === url.pathname + url.search);
+    if (!catalog) return new Response('Unknown catalog', { status: 404 });
+    const object = await bucket.get(catalog.file);
     if (!object) {
         return new Response('Catalog file is not configured', {
             status: 404,
@@ -38,7 +42,7 @@ export async function GET() {
     const headers = new Headers();
     object.writeHttpMetadata(headers);
     headers.set('Content-Type', 'application/pdf');
-    headers.set('Content-Disposition', 'inline; filename="skidsteer-rev04d.pdf"');
+    headers.set('Content-Disposition', `inline; filename="${catalog.file}"`);
     headers.set('Content-Length', String(object.size));
     headers.set('ETag', object.httpEtag);
     headers.set('Cache-Control', 'private, no-store');

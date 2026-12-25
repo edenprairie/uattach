@@ -15,6 +15,9 @@ Other models use the PDF page fragment in D1 to match the reader, with pounds co
 Confirm 74EXT and Angle Broom weights before enabling those models.
 Custom cutting edges require dimensions from the buyer.
 Three additional categories are awaiting PDFs.
+For each new category, upload a separate private R2 object and add its ID, name, file, ordered page titles and unique URL (such as `/api/catalog/sample?category=<id>`) to `catalogs` in `src/lib/catalog.ts`.
+Use that same URL with `#page=N` in the D1 product migration and keep product IDs unique across categories.
+The category selector appears when at least two catalogs are configured.
 
 ## Current architecture
 

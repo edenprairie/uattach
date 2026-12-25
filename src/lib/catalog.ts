@@ -21,7 +21,7 @@ export const SAMPLE_PRODUCTS: Product[] = bucketSizes.map((size, index) => ({
     ],
 }));
 
-export const skidsteerPages = [
+const skidsteerPages = [
     'Standard Low Pro Bucket',
     'Extended Low Pro Bucket',
     'Severe (Heavy) Duty Bucket',
@@ -39,4 +39,14 @@ export const skidsteerPages = [
     'Bucket Pickup Sweeper',
     'Angle Broom',
     'Bolt-On Reversible Blade Cutting Edges',
+];
+
+export const catalogs = [
+    {
+        id: 'skidsteer',
+        name: 'Skidsteer Attachments',
+        pdfUrl: SAMPLE_CATALOG_URL,
+        file: 'skidsteer-rev04d.pdf',
+        pages: skidsteerPages,
+    },
 ];
