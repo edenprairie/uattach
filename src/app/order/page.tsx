@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { getProducts } from '@/app/actions';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import { US_STATES } from '@/lib/constants';
@@ -16,7 +17,7 @@ const emptyAddress: ShippingAddress = {
 
 export default function OrderPage() {
     const { user, isLoading: authLoading } = useAuth();
-    const { items, containers, validation, updateQuantity, removeFromCart, clearCart } = useCart();
+    const { items, containers, validation, syncCartWithProducts, updateQuantity, removeFromCart, clearCart } = useCart();
     const [address, setAddress] = useState<ShippingAddress>(() => ({ ...emptyAddress, email: user?.email ?? '' }));
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -27,6 +28,20 @@ export default function OrderPage() {
     useEffect(() => {
         if (user?.email) setAddress((current) => current.email ? current : { ...current, email: user.email! });
     }, [user?.email]);
+
+    const [weightsStatus, setWeightsStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+    useEffect(() => {
+        if (!user || user.role === 'buyer') return;
+        let active = true;
+        getProducts().then(products => {
+            if (!active) return;
+            syncCartWithProducts(products);
+            setWeightsStatus('ready');
+        }).catch(() => {
+            if (active) setWeightsStatus('error');
+        });
+        return () => { active = false; };
+    }, [user, syncCartWithProducts]);
 
     const updateAddress = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = event.target;
@@ -61,7 +76,8 @@ export default function OrderPage() {
         }
     };
 
-    if (authLoading) return <main className="order-page"><div className="route-loading">Opening your order…</div></main>;
+    if (weightsStatus === 'error') return <main className="order-page"><div className="route-loading">Unable to refresh product weights. Please reload the page.</div></main>;
+    if (authLoading || (user && user.role !== 'buyer' && weightsStatus === 'loading')) return <main className="order-page"><div className="route-loading">Opening your order…</div></main>;
 
     if (!user || user.role === 'buyer') {
         return <main className="order-page"><div className="auth-gate"><p className="eyebrow"><span /> MEMBER ORDER</p><h1>{user ? 'Orders are for Uattach members.' : 'Sign in to continue.'}</h1><p>{user ? 'Your customer account does not have access to member ordering.' : 'Partner orders are available to approved Uattach members.'}</p><Link className="button button-red" href={user ? '/customer' : '/login?next=/order'}>{user ? 'Go to customer area' : 'Member sign in'} <span>↗</span></Link></div></main>;
@@ -82,7 +98,7 @@ export default function OrderPage() {
                             <div className="order-line-image">{product.imageUrl ? <Image src={product.imageUrl} alt="" fill sizes="70px" /> : <span>Pg. {product.pdfUrl.split("#page=")[1]}</span>}</div>
                             <div>
                                 <h3>{product.name}</h3>
-                                <p>{product.weightKg.toLocaleString()} kg each</p>
+                                <p>{Math.round(product.weightKg / 0.45359237).toLocaleString()} lb / {product.weightKg.toLocaleString()} kg each</p>
                                 <div className="quantity-control" aria-label={`Quantity for ${product.name}`}>
                                     <button type="button" aria-label="Decrease quantity" onClick={() => updateQuantity(product.id, quantity - 1)}>−</button>
                                     <input aria-label="Quantity" type="number" min="1" max="999" value={quantity} onChange={(event) => updateQuantity(product.id, Number(event.target.value) || 0)} />

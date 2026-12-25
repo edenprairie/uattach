@@ -172,7 +172,7 @@ function CatalogBook({ catalog, products }: { catalog: typeof catalogs[number]; 
                         </select>
                     </label>
                     <label className="form-field"><span>Quantity</span><input type="number" min="1" max="999" value={quantity} onChange={(event) => setQuantity(Math.max(1, Math.min(999, Number(event.target.value) || 1)))} /></label>
-                    <div className="book-weight-note"><span>Each unit</span><strong>{selectedProduct.weightKg.toLocaleString()} kg</strong></div>
+                    <div className="book-weight-note"><span>Each unit</span><strong>{Math.round(selectedProduct.weightKg / 0.45359237).toLocaleString()} lb / {selectedProduct.weightKg.toLocaleString()} kg</strong></div>
                     <button className="book-add" type="button" onClick={handleAdd}>Add {quantity} to order</button>
                     {added ? <p className="book-added" role="status">Added. {selectedQuantity} of this model are now in your order.</p> : null}
                     </>}
