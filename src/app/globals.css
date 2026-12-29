@@ -369,3 +369,23 @@ a { color: inherit; text-decoration: none; }
   .customer-placeholder { padding: 34px 23px; }
   .customer-placeholder h1 { font-size: 34px; letter-spacing: -2px; }
 }
+
+.finder { background: var(--paper); border-left: 3px solid var(--red); margin-bottom: 20px; padding: 18px 22px; font-size: 13px; }
+.finder form, .finder-options { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.finder label { font-size: 17px; font-weight: 700; letter-spacing: -.5px; margin-right: 10px; }
+.finder input { flex: 1 1 260px; min-width: 0; padding: 12px; background: white; border: 1px solid var(--line); }
+.finder button { cursor: pointer; font-weight: 600; }
+.finder form button { background: var(--red); color: white; padding: 13px 18px; }
+.finder button:disabled { opacity: .65; cursor: default; }
+.finder strong { display: block; margin-top: 16px; }
+.finder-options { margin-top: 12px; color: #675d51; font-size: 12px; }
+.finder-options button { color: var(--red-dark); border: 1px solid #d8cdc1; padding: 8px 12px; text-align: left; }
+.finder-options button:hover { background: white; border-color: var(--red); }
+.finder p { margin: 12px 0 0; color: #675d51; font-size: 12px; }
+.finder .text-button { margin-top: 10px; }
+.book-stage { scroll-margin-top: 95px; }
+@media (max-width: 600px) {
+  .finder { padding: 14px; }
+  .finder form > * { width: 100%; }
+  .finder input { font-size: 16px; }
+}

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Document, Page, pdfjs } from 'react-pdf';
+import { ProductFinder } from './ProductFinder';
 import { catalogs } from '@/lib/catalog';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
@@ -120,8 +121,15 @@ function CatalogBook({ catalog, products }: { catalog: typeof catalogs[number]; 
             </div>
             <p className="catalog-lead">Browse all {catalog.pages.length} pages or jump directly to a product.</p>
 
+            {skidsteer && <ProductFinder catalog={catalog} products={products} ready={pageCount > 0}
+                onOpen={(page, id) => {
+                    goToPage(page);
+                    if (id) setSelectedId(id);
+                    viewerRef.current?.closest('section')?.focus();
+                }} />}
+
             <div className="book-layout">
-                <section className="book-stage" aria-label="PDF product catalog viewer">
+                <section tabIndex={-1} className="book-stage" aria-label="PDF product catalog viewer">
                     <div className="book-toolbar">
                         <select className="book-toolbar-title" aria-label="Jump to product" value={pageNumber} onChange={event => goToPage(Number(event.target.value))}>
                             {catalog.pages.map((name, index) => <option key={name} value={index + 1}>{index + 1}. {name}</option>)}
